@@ -1,0 +1,281 @@
+/* watchlist.css - Light Blue Enhanced UI */
+
+/* fonts + variables */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+:root{
+  --bg: #f0f8ff; /* light blue background */
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #0b6ef6;
+  --accent-light: #dbe9ff; /* light blue accent for hover and subtle backgrounds */
+  --success: #16a34a;
+  --danger: #ef4444;
+  --glass: rgba(255,255,255,0.6);
+  --shadow: 0 6px 18px rgba(12,18,30,0.06);
+  --radius: 12px;
+  --gap: 18px;
+}
+
+/* scope everything to #watchlist to avoid conflicts */
+#watchlist {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,#e6f0ff, var(--bg));
+  min-height: 100vh;
+  padding: 28px;
+  box-sizing: border-box;
+  color: #111827;
+}
+
+/* fallback for your existing utility classes */
+#watchlist .p-6 { padding: 24px; }
+#watchlist .text-2xl { font-size: 28px; font-weight: 700; }
+#watchlist .font-bold { font-weight: 700; }
+#watchlist .mb-4 { margin-bottom: 16px; }
+
+/* header / toolbar */
+#watchlist .header {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+#watchlist .header-left {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+#watchlist .logo {
+  width:44px;
+  height:44px;
+  border-radius:8px;
+  background: linear-gradient(135deg,#cde6ff,#e0f2ff);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow: var(--shadow);
+  font-weight:700;
+  color: var(--accent);
+  font-size:18px;
+}
+#watchlist h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* toolbar controls */
+#watchlist .controls {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+#watchlist input[type="search"],
+#watchlist .select {
+  border: 1px solid #cde6ff;
+  background: #f8fbff;
+  padding: 8px 10px;
+  border-radius: 8px;
+  min-width: 180px;
+  box-shadow: none;
+  outline: none;
+  font-size: 14px;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+#watchlist input[type="search"]:focus,
+#watchlist .select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 2px 12px rgba(11,110,246,0.2);
+}
+#watchlist .select { padding: 8px 10px; }
+#watchlist button.refresh {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px;
+  background: var(--accent);
+  color: white;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  box-shadow: 0 6px 16px rgba(11,110,246,0.14);
+  transition: transform .12s ease, box-shadow .12s ease, background .2s ease;
+}
+#watchlist button.refresh:hover {
+  transform: translateY(-2px);
+  background: #0d78ff;
+}
+
+/* grid container */
+#watchlist .grid {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 12px;
+}
+@media (min-width:520px){ 
+  #watchlist .grid { grid-template-columns: repeat(3,1fr); } 
+}
+@media (min-width:820px){ 
+  #watchlist .grid { grid-template-columns: repeat(4,1fr); } 
+}
+@media (min-width:1100px){ 
+  #watchlist .grid { grid-template-columns: repeat(6,1fr); } 
+}
+
+/* stock card */
+#watchlist .stock-card {
+  background: linear-gradient(180deg,#f8fbff,#ffffff);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  min-height: 180px;
+  display:flex;
+  flex-direction:column;
+  justify-content: space-between;
+  transition: transform .12s ease, box-shadow .12s ease, background .2s ease;
+  border: 1px solid rgba(15,23,42,0.03);
+}
+#watchlist .stock-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 36px rgba(12,18,30,0.09);
+  background: linear-gradient(180deg,#e6f0ff,#ffffff);
+}
+
+#watchlist .stock-head {
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+}
+#watchlist .stock-symbol {
+  font-weight:800;
+  font-size:20px;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+#watchlist .stock-futures {
+  margin-left:8px;
+  font-size:13px;
+  color: var(--muted);
+}
+
+/* main values */
+#watchlist .stock-values {
+  margin-top:10px;
+  display:flex;
+  gap:12px;
+  flex-direction:column;
+  font-size:14px;
+  color:#111827;
+}
+#watchlist .stock-values .row {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+#watchlist .stock-values .label { color: var(--muted); font-size:13px; min-width:85px; }
+
+/* change percentage styling */
+#watchlist .percent {
+  font-weight:700;
+  font-size:15px;
+}
+#watchlist .percent.positive { color: var(--success); }
+#watchlist .percent.negative { color: var(--danger); }
+
+/* updated time */
+#watchlist .updated {
+  color: var(--muted);
+  font-size:12px;
+  margin-top:6px;
+}
+
+/* toggle and actions */
+#watchlist .card-actions {
+  display:flex;
+  justify-content:flex-start;
+  gap:8px;
+  margin-top:8px;
+}
+#watchlist .btn-toggle {
+  border: 1px solid #cde6ff;
+  background: transparent;
+  padding:6px 8px;
+  border-radius:6px;
+  font-size:13px;
+  cursor:pointer;
+  transition: background .2s ease;
+}
+#watchlist .btn-toggle:hover {
+  background: var(--accent-light);
+}
+
+/* drawer (overlay modal) */
+#watchlist .drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,12,20,0.35);
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  z-index: 1200;
+}
+@media(min-width:920px){
+  #watchlist .drawer-overlay { align-items:center; justify-content:flex-end; }
+}
+#watchlist .drawer {
+  width: 100%;
+  max-width: 520px;
+  background: linear-gradient(180deg,#ffffff,#f0f8ff);
+  border-radius: 12px 12px 0 0;
+  padding: 18px;
+  box-shadow: 0 22px 44px rgba(2,6,23,0.28);
+  border-top: 1px solid rgba(10,12,30,0.02);
+}
+@media(min-width:920px){
+  #watchlist .drawer { border-radius: 12px; margin: 28px; max-height: 86vh; overflow:auto; }
+}
+#watchlist .drawer h2 { margin:0 0 8px 0; font-size:20px; }
+
+/* skeleton card */
+#watchlist .skeleton {
+  background: linear-gradient(90deg,#dbe9ff,#f8fbff,#dbe9ff);
+  border-radius: var(--radius);
+  padding: 16px;
+  min-height: 160px;
+  animation: shimmer 1.2s linear infinite;
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* error state */
+#watchlist .error {
+  background: #fff6f6;
+  border: 1px solid #ffdddd;
+  padding: 18px;
+  border-radius: 10px;
+  color: #b91c1c;
+  box-shadow: 0 6px 18px rgba(185,28,28,0.06);
+  text-align:center;
+}
+
+/* small utilities */
+#watchlist .muted { color: var(--muted); font-size:13px; }
+#watchlist .tiny { font-size:12px; }
+
+/* small responsive tweaks */
+@media (max-width:520px){
+  #watchlist h1 { font-size:22px; }
+  #watchlist .controls { gap:8px; }
+  #watchlist input[type="search"]{ min-width: 120px; }
+  #watchlist .grid { grid-template-columns: repeat(1,1fr); }
+}
+
+/* override for any inline Tailwind-like classes from your JSX so it still looks good */
+#watchlist .text-center { text-align:center; }
+#watchlist .shadow { box-shadow: var(--shadow); }

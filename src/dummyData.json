@@ -1,0 +1,15 @@
+[
+  { "name": "RELIANCE", "futuresCM": 2.85, "cmLTP": 2550.35, "futLTP": 2553.2, "change": 1.0 },
+  { "name": "TCS", "futuresCM": -4.5, "cmLTP": 3434.5, "futLTP": 3430, "change": -0.45 },
+  { "name": "INFY", "futuresCM": 2.75, "cmLTP": 1760, "futLTP": 1762.75, "change": 0.57 },
+  { "name": "HDFC", "futuresCM": -4.5, "cmLTP": 2500, "futLTP": 2495.5, "change": -0.4 },
+  { "name": "ICICI", "futuresCM": 4.5, "cmLTP": 975.5, "futLTP": 980, "change": 0.57 },
+  { "name": "HINDUNILVR", "futuresCM": -10, "cmLTP": 2600, "futLTP": 2590, "change": 0.19 },
+
+    { "name": "ELIANCE", "futuresCM": 2.85, "cmLTP": 2550.35, "futLTP": 2553.2, "change": 1.0 },
+  { "name": "CS", "futuresCM": -4.5, "cmLTP": 3434.5, "futLTP": 3430, "change": -0.45 },
+  { "name": "NFY", "futuresCM": 2.75, "cmLTP": 1760, "futLTP": 1762.75, "change": 0.57 },
+  { "name": "DFC", "futuresCM": -4.5, "cmLTP": 2500, "futLTP": 2495.5, "change": -0.4 },
+  { "name": "CICI", "futuresCM": 4.5, "cmLTP": 975.5, "futLTP": 980, "change": 0.57 },
+  { "name": "HNDUNILVR", "futuresCM": -10, "cmLTP": 2600, "futLTP": 2590, "change": 0.19 }
+]
